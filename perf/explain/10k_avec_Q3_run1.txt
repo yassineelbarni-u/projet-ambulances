@@ -1,0 +1,17 @@
+                                                                QUERY PLAN                                                                
+------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=52.37..52.38 rows=1 width=8) (actual time=0.038..0.038 rows=1 loops=1)
+   Buffers: shared hit=3
+   ->  Bitmap Heap Scan on perf_positions_10k p  (cost=4.30..52.37 rows=1 width=0) (actual time=0.030..0.031 rows=1 loops=1)
+         Filter: st_dwithin(geom, '0101000020757F0000CDCCCCCCE62A2341CDCCCC8C82584C41'::geometry, '1000'::double precision)
+         Heap Blocks: exact=1
+         Buffers: shared hit=3
+         ->  Bitmap Index Scan on idx_perf_positions_10k_geom  (cost=0.00..4.30 rows=3 width=0) (actual time=0.018..0.018 rows=1 loops=1)
+               Index Cond: (geom && st_expand('0101000020757F0000CDCCCCCCE62A2341CDCCCC8C82584C41'::geometry, '1000'::double precision))
+               Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=195
+ Planning Time: 7.680 ms
+ Execution Time: 0.136 ms
+(13 rows)
+

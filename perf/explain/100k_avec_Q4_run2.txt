@@ -1,0 +1,25 @@
+                                                                        QUERY PLAN                                                                        
+----------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=738785.53..738785.88 rows=3 width=16) (actual time=147.930..152.006 rows=3 loops=1)
+   Buffers: shared hit=1174
+   ->  Gather Merge  (cost=738785.53..745550.29 rows=58824 width=16) (actual time=82.936..87.011 rows=3 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=1174
+         ->  Sort  (cost=737785.52..737932.58 rows=58824 width=16) (actual time=46.359..46.360 rows=3 loops=2)
+               Sort Key: (st_distance(geom, '0101000020757F0000CDCCCCCCE62A2341CDCCCC8C82584C41'::geometry))
+               Sort Method: top-N heapsort  Memory: 25kB
+               Buffers: shared hit=1174
+               Worker 0:  Sort Method: top-N heapsort  Memory: 25kB
+               ->  Parallel Seq Scan on perf_positions_100k p  (cost=0.00..737025.24 rows=58824 width=16) (actual time=29.417..41.877 rows=50000 loops=2)
+                     Buffers: shared hit=1137
+ Planning:
+   Buffers: shared hit=127
+ Planning Time: 7.539 ms
+ JIT:
+   Functions: 5
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 0.421 ms (Deform 0.189 ms), Inlining 98.405 ms, Optimization 14.465 ms, Emission 10.902 ms, Total 124.193 ms
+ Execution Time: 166.584 ms
+(21 rows)
+

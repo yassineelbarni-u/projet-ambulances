@@ -1,0 +1,24 @@
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies, virtual environments, and generated builds
+node_modules/
+dist/
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local data, database backups, and runtime output
+*.dump
+*.backup
+*.log
+spark_checkpoints/
+checkpoints/
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store

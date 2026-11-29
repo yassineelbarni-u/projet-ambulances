@@ -1,0 +1,284 @@
+.application {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+
+.zone-carte {
+  flex: 1;
+  min-width: 0;
+}
+
+.carte {
+  height: 100%;
+  width: 100%;
+}
+
+.panneau {
+  width: 350px;
+  flex: 0 0 350px;
+  height: 100%;
+  overflow-y: auto;
+  background: #ffffff;
+  border-right: 1px solid #e2e8f0;
+  box-shadow: 2px 0 12px rgb(15 23 42 / 6%);
+  z-index: 500; /* au-dessus de Leaflet */
+}
+
+.panneau-header {
+  padding: 20px 20px 14px;
+  background: #0f172a;
+  color: #ffffff;
+}
+
+.panneau-header h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+  letter-spacing: -0.3px;
+}
+
+.panneau-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.bloc {
+  padding: 16px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.bloc h2 {
+  margin: 0 0 12px;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: #64748b;
+}
+
+.bloc label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gravite {
+  display: flex;
+  gap: 8px;
+}
+
+.gravite button {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #334155;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.gravite button.actif {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+.astuce {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.alerte {
+  margin: 12px 20px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.alerte.leger {
+  margin: 8px 0;
+  padding: 8px 10px;
+  background: #fff7ed;
+  border-color: #fed7aa;
+  color: #9a3412;
+}
+
+.attente {
+  margin: 12px 20px;
+  font-size: 13px;
+  color: #0369a1;
+}
+
+.compteurs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.compteur {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.compteur-valeur {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.compteur-libelle {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.vide {
+  margin: 0;
+  font-size: 13px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.incident-titre {
+  margin: 0;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.sous-titre {
+  margin: 2px 0 10px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.hopital,
+.ambulances-affectees li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  font-size: 13px;
+}
+
+.hopital strong,
+.ambulances-affectees strong {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+  color: #0f172a;
+}
+
+.ambulances-affectees {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.rang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  color: #075985;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pastille,
+.pastille-violet {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  flex: 0 0 10px;
+  border-radius: 50%;
+  border: 1px solid rgb(15 23 42 / 20%);
+}
+
+.pastille-violet {
+  background: #7c3aed;
+}
+
+.pastille.verte {
+  background: #16a34a;
+}
+
+.pastille.rouge {
+  background: #dc2626;
+}
+
+.pastille.orange {
+  background: #fb923c;
+}
+
+.pastille.violet {
+  background: #7c3aed;
+}
+
+.legende ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+}
+
+.legende li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.ligne {
+  display: inline-block;
+  width: 22px;
+  border-top: 3px solid #0284c7;
+}
+
+.ligne.violette {
+  border-color: #7c3aed;
+}
+
+.ligne.pointillee {
+  border-top-style: dashed;
+}
+
+.credits {
+  margin: 10px 0 0;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+/* Tooltips Leaflet : lisibles même sur fond de tuiles. */
+.leaflet-tooltip {
+  font-family: inherit;
+  font-size: 11px;
+  border-radius: 6px;
+  box-shadow: 0 1px 4px rgb(15 23 42 / 25%);
+}
+
+@media (max-width: 900px) {
+  .application {
+    flex-direction: column-reverse;
+  }
+
+  .panneau {
+    width: 100%;
+    flex: 0 0 45%;
+    border-right: none;
+    border-top: 1px solid #e2e8f0;
+  }
+}

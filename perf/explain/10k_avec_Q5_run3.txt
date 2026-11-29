@@ -1,0 +1,19 @@
+                                                                            QUERY PLAN                                                                            
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=1767.46..1767.47 rows=1 width=8) (actual time=1.707..1.707 rows=1 loops=1)
+   Buffers: shared hit=609
+   ->  Nested Loop  (cost=0.28..1766.25 rows=482 width=0) (actual time=0.130..1.690 rows=275 loops=1)
+         Buffers: shared hit=609
+         ->  Seq Scan on perf_requetes q  (cost=0.00..2.00 rows=100 width=32) (actual time=0.003..0.009 rows=100 loops=1)
+               Buffers: shared hit=1
+         ->  Index Scan using idx_perf_positions_10k_geom on perf_positions_10k p  (cost=0.28..17.63 rows=1 width=32) (actual time=0.012..0.016 rows=3 loops=100)
+               Index Cond: (geom && st_expand(q.geom, '1000'::double precision))
+               Filter: st_dwithin(geom, q.geom, '1000'::double precision)
+               Rows Removed by Filter: 1
+               Buffers: shared hit=608
+ Planning:
+   Buffers: shared hit=229
+ Planning Time: 8.107 ms
+ Execution Time: 1.769 ms
+(15 rows)
+

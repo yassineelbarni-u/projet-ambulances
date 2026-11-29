@@ -1,0 +1,16 @@
+taille,requete,sans_index_ms,avec_index_ms,facteur,plan_sans_index,plan_avec_index
+10k,Q1,3.883,0.189,20.6x,Seq Scan,Index Scan
+10k,Q2,2.588,0.178,14.5x,Seq Scan,Index Scan
+10k,Q3,20.178,0.139,145.7x,Seq Scan,Bitmap Index Scan
+10k,Q4,21.294,20.418,1.0x,Seq Scan,Seq Scan
+10k,Q5,348.861,1.741,200.3x,Seq Scan,Index Scan|Seq Scan
+100k,Q1,24.465,0.249,98.3x,Parallel Seq Scan,Index Scan
+100k,Q2,18.898,0.257,73.7x,Parallel Seq Scan,Index Scan
+100k,Q3,113.973,0.252,453.2x,Parallel Seq Scan,Bitmap Index Scan
+100k,Q4,164.130,164.764,1.0x,Parallel Seq Scan,Parallel Seq Scan
+100k,Q5,1384.417,6.002,230.7x,Parallel Seq Scan|Seq Scan,Index Scan|Seq Scan
+1m,Q1,213.946,0.253,847.3x,Parallel Seq Scan,Index Scan
+1m,Q2,153.595,0.320,480.0x,Parallel Seq Scan,Index Scan
+1m,Q3,225.027,1.628,138.2x,Parallel Seq Scan,Bitmap Index Scan
+1m,Q4,311.778,304.405,1.0x,Parallel Seq Scan,Parallel Seq Scan
+1m,Q5,12723.406,61.707,206.2x,Parallel Seq Scan|Seq Scan,Index Scan|Seq Scan

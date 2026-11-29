@@ -1,0 +1,13 @@
+                                                                           QUERY PLAN                                                                           
+----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.15..2.28 rows=3 width=16) (actual time=0.218..0.231 rows=3 loops=1)
+   Buffers: shared hit=28 read=2
+   ->  Index Scan using idx_perf_positions_10k_geom on perf_positions_10k p  (cost=0.15..7089.15 rows=10000 width=16) (actual time=0.217..0.229 rows=3 loops=1)
+         Order By: (geom <-> '0101000020757F0000CDCCCCCCE62A2341CDCCCC8C82584C41'::geometry)
+         Buffers: shared hit=28 read=2
+ Planning:
+   Buffers: shared hit=131
+ Planning Time: 7.800 ms
+ Execution Time: 0.280 ms
+(9 rows)
+

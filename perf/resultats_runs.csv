@@ -1,0 +1,91 @@
+taille,requete,phase,run,execution_ms,plan_node
+10k,Q1,sans,1,3.663,Seq Scan
+10k,Q1,sans,2,3.687,Seq Scan
+10k,Q1,sans,3,4.079,Seq Scan
+10k,Q2,sans,1,2.585,Seq Scan
+10k,Q2,sans,2,2.462,Seq Scan
+10k,Q2,sans,3,2.714,Seq Scan
+10k,Q3,sans,1,20.308,Seq Scan
+10k,Q3,sans,2,20.115,Seq Scan
+10k,Q3,sans,3,20.241,Seq Scan
+10k,Q4,sans,1,21.782,Seq Scan
+10k,Q4,sans,2,21.740,Seq Scan
+10k,Q4,sans,3,20.848,Seq Scan
+10k,Q5,sans,1,346.773,Seq Scan
+10k,Q5,sans,2,345.836,Seq Scan
+10k,Q5,sans,3,351.886,Seq Scan
+10k,Q1,avec,1,0.280,Index Scan
+10k,Q1,avec,2,0.191,Index Scan
+10k,Q1,avec,3,0.186,Index Scan
+10k,Q2,avec,1,0.207,Index Scan
+10k,Q2,avec,2,0.176,Index Scan
+10k,Q2,avec,3,0.181,Index Scan
+10k,Q3,avec,1,0.136,Bitmap Index Scan
+10k,Q3,avec,2,0.139,Bitmap Index Scan
+10k,Q3,avec,3,0.138,Bitmap Index Scan
+10k,Q4,avec,1,21.114,Seq Scan
+10k,Q4,avec,2,20.448,Seq Scan
+10k,Q4,avec,3,20.387,Seq Scan
+10k,Q5,avec,1,1.842,Index Scan|Seq Scan
+10k,Q5,avec,2,1.714,Index Scan|Seq Scan
+10k,Q5,avec,3,1.769,Index Scan|Seq Scan
+100k,Q1,sans,1,25.020,Parallel Seq Scan
+100k,Q1,sans,2,24.242,Parallel Seq Scan
+100k,Q1,sans,3,24.689,Parallel Seq Scan
+100k,Q2,sans,1,18.541,Parallel Seq Scan
+100k,Q2,sans,2,19.356,Parallel Seq Scan
+100k,Q2,sans,3,18.441,Parallel Seq Scan
+100k,Q3,sans,1,112.913,Parallel Seq Scan
+100k,Q3,sans,2,112.209,Parallel Seq Scan
+100k,Q3,sans,3,115.737,Parallel Seq Scan
+100k,Q4,sans,1,164.237,Parallel Seq Scan
+100k,Q4,sans,2,166.431,Parallel Seq Scan
+100k,Q4,sans,3,161.828,Parallel Seq Scan
+100k,Q5,sans,1,1444.194,Parallel Seq Scan|Seq Scan
+100k,Q5,sans,2,1389.565,Parallel Seq Scan|Seq Scan
+100k,Q5,sans,3,1379.269,Parallel Seq Scan|Seq Scan
+100k,Q1,avec,1,0.306,Index Scan
+100k,Q1,avec,2,0.258,Index Scan
+100k,Q1,avec,3,0.240,Index Scan
+100k,Q2,avec,1,0.264,Index Scan
+100k,Q2,avec,2,0.259,Index Scan
+100k,Q2,avec,3,0.254,Index Scan
+100k,Q3,avec,1,0.265,Bitmap Index Scan
+100k,Q3,avec,2,0.245,Bitmap Index Scan
+100k,Q3,avec,3,0.258,Bitmap Index Scan
+100k,Q4,avec,1,163.006,Parallel Seq Scan
+100k,Q4,avec,2,166.584,Parallel Seq Scan
+100k,Q4,avec,3,162.943,Parallel Seq Scan
+100k,Q5,avec,1,6.639,Index Scan|Seq Scan
+100k,Q5,avec,2,6.123,Index Scan|Seq Scan
+100k,Q5,avec,3,5.880,Index Scan|Seq Scan
+1m,Q1,sans,1,172.108,Parallel Seq Scan
+1m,Q1,sans,2,218.313,Parallel Seq Scan
+1m,Q1,sans,3,209.579,Parallel Seq Scan
+1m,Q2,sans,1,151.178,Parallel Seq Scan
+1m,Q2,sans,2,152.313,Parallel Seq Scan
+1m,Q2,sans,3,154.877,Parallel Seq Scan
+1m,Q3,sans,1,223.122,Parallel Seq Scan
+1m,Q3,sans,2,225.969,Parallel Seq Scan
+1m,Q3,sans,3,224.085,Parallel Seq Scan
+1m,Q4,sans,1,308.739,Parallel Seq Scan
+1m,Q4,sans,2,310.199,Parallel Seq Scan
+1m,Q4,sans,3,313.356,Parallel Seq Scan
+1m,Q5,sans,1,12763.120,Parallel Seq Scan|Seq Scan
+1m,Q5,sans,2,12732.713,Parallel Seq Scan|Seq Scan
+1m,Q5,sans,3,12714.099,Parallel Seq Scan|Seq Scan
+1m,Q1,avec,1,0.268,Index Scan
+1m,Q1,avec,2,0.244,Index Scan
+1m,Q1,avec,3,0.261,Index Scan
+1m,Q2,avec,1,0.302,Index Scan
+1m,Q2,avec,2,0.318,Index Scan
+1m,Q2,avec,3,0.322,Index Scan
+1m,Q3,avec,1,1.821,Bitmap Index Scan
+1m,Q3,avec,2,1.623,Bitmap Index Scan
+1m,Q3,avec,3,1.634,Bitmap Index Scan
+1m,Q4,avec,1,293.008,Parallel Seq Scan
+1m,Q4,avec,2,307.269,Parallel Seq Scan
+1m,Q4,avec,3,301.542,Parallel Seq Scan
+1m,Q5,avec,1,64.225,Index Scan|Seq Scan
+1m,Q5,avec,2,62.590,Index Scan|Seq Scan
+1m,Q5,avec,3,60.824,Index Scan|Seq Scan

@@ -1,0 +1,24 @@
+                                                                    QUERY PLAN                                                                    
+--------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=738019.48..738019.49 rows=1 width=8) (actual time=93.974..98.134 rows=1 loops=1)
+   Buffers: shared hit=1137
+   ->  Gather  (cost=738019.37..738019.48 rows=1 width=8) (actual time=93.871..98.122 rows=2 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=1137
+         ->  Partial Aggregate  (cost=737019.37..737019.38 rows=1 width=8) (actual time=81.273..81.273 rows=1 loops=2)
+               Buffers: shared hit=1137
+               ->  Parallel Seq Scan on perf_positions_100k p  (cost=0.00..737019.35 rows=6 width=0) (actual time=72.161..81.248 rows=11 loops=2)
+                     Filter: st_dwithin(geom, '0101000020757F0000CDCCCCCCE62A2341CDCCCC8C82584C41'::geometry, '1000'::double precision)
+                     Rows Removed by Filter: 49989
+                     Buffers: shared hit=1137
+ Planning:
+   Buffers: shared hit=116
+ Planning Time: 7.526 ms
+ JIT:
+   Functions: 10
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 0.531 ms (Deform 0.149 ms), Inlining 99.113 ms, Optimization 25.384 ms, Emission 18.528 ms, Total 143.556 ms
+ Execution Time: 112.913 ms
+(20 rows)
+

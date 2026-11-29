@@ -1,0 +1,15 @@
+                                                                           QUERY PLAN                                                                            
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.29..2.68 rows=3 width=16) (actual time=0.240..0.275 rows=3 loops=1)
+   Buffers: shared hit=37
+   ->  Index Scan using idx_perf_positions_1m_geom on perf_positions_1m p  (cost=0.29..397284.66 rows=498567 width=16) (actual time=0.239..0.274 rows=3 loops=1)
+         Order By: (geom <-> '0101000020757F0000CDCCCCCCE62A2341CDCCCC8C82584C41'::geometry)
+         Filter: (statut = 'libre'::text)
+         Rows Removed by Filter: 6
+         Buffers: shared hit=37
+ Planning:
+   Buffers: shared hit=144
+ Planning Time: 9.246 ms
+ Execution Time: 0.322 ms
+(11 rows)
+

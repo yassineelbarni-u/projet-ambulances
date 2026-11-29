@@ -1,0 +1,18 @@
+                                                          QUERY PLAN                                                          
+------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=125214.00..125214.01 rows=1 width=8) (actual time=4.970..4.971 rows=1 loops=1)
+   Buffers: shared hit=114
+   ->  Seq Scan on perf_positions_10k p  (cost=0.00..125214.00 rows=1 width=0) (actual time=3.518..4.954 rows=1 loops=1)
+         Filter: st_dwithin(geom, '0101000020757F0000CDCCCCCCE62A2341CDCCCC8C82584C41'::geometry, '1000'::double precision)
+         Rows Removed by Filter: 9999
+         Buffers: shared hit=114
+ Planning:
+   Buffers: shared hit=113
+ Planning Time: 7.569 ms
+ JIT:
+   Functions: 4
+   Options: Inlining false, Optimization false, Expressions true, Deforming true
+   Timing: Generation 0.245 ms (Deform 0.090 ms), Inlining 0.000 ms, Optimization 0.170 ms, Emission 2.559 ms, Total 2.974 ms
+ Execution Time: 20.115 ms
+(14 rows)
+

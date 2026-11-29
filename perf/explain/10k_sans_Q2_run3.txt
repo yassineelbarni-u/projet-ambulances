@@ -1,0 +1,18 @@
+                                                             QUERY PLAN                                                             
+------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=3407.57..3407.58 rows=3 width=16) (actual time=2.683..2.684 rows=3 loops=1)
+   Buffers: shared hit=117
+   ->  Sort  (cost=3407.57..3419.99 rows=4967 width=16) (actual time=2.682..2.682 rows=3 loops=1)
+         Sort Key: ((geom <-> '0101000020757F0000CDCCCCCCE62A2341CDCCCC8C82584C41'::geometry))
+         Sort Method: top-N heapsort  Memory: 25kB
+         Buffers: shared hit=117
+         ->  Seq Scan on perf_positions_10k p  (cost=0.00..3343.38 rows=4967 width=16) (actual time=0.012..2.236 rows=4967 loops=1)
+               Filter: (statut = 'libre'::text)
+               Rows Removed by Filter: 5033
+               Buffers: shared hit=114
+ Planning:
+   Buffers: shared hit=123
+ Planning Time: 7.856 ms
+ Execution Time: 2.714 ms
+(14 rows)
+

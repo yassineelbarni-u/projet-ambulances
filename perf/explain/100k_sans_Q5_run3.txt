@@ -1,0 +1,28 @@
+                                                                         QUERY PLAN                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Finalize Aggregate  (cost=73709204.71..73709204.72 rows=1 width=8) (actual time=1361.421..1364.399 rows=1 loops=1)
+   Buffers: shared hit=101137
+   ->  Gather  (cost=73709204.60..73709204.71 rows=1 width=8) (actual time=1361.413..1364.392 rows=2 loops=1)
+         Workers Planned: 1
+         Workers Launched: 1
+         Buffers: shared hit=101137
+         ->  Partial Aggregate  (cost=73708204.60..73708204.61 rows=1 width=8) (actual time=1348.825..1348.826 rows=1 loops=2)
+               Buffers: shared hit=101137
+               ->  Nested Loop  (cost=0.00..73708197.24 rows=2945 width=0) (actual time=94.287..1348.681 rows=1270 loops=2)
+                     Join Filter: st_dwithin(p.geom, q.geom, '1000'::double precision)
+                     Rows Removed by Join Filter: 4998730
+                     Buffers: shared hit=101137
+                     ->  Parallel Seq Scan on perf_positions_100k p  (cost=0.00..1725.24 rows=58824 width=32) (actual time=0.009..3.197 rows=50000 loops=2)
+                           Buffers: shared hit=1137
+                     ->  Seq Scan on perf_requetes q  (cost=0.00..2.00 rows=100 width=32) (actual time=0.000..0.005 rows=100 loops=100000)
+                           Buffers: shared hit=100000
+ Planning:
+   Buffers: shared hit=191
+ Planning Time: 8.126 ms
+ JIT:
+   Functions: 14
+   Options: Inlining true, Optimization true, Expressions true, Deforming true
+   Timing: Generation 0.702 ms (Deform 0.262 ms), Inlining 99.939 ms, Optimization 52.337 ms, Emission 35.535 ms, Total 188.513 ms
+ Execution Time: 1379.269 ms
+(24 rows)
+

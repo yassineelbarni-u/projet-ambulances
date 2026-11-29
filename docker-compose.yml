@@ -1,0 +1,85 @@
+services:
+  postgis:
+    image: postgis/postgis:17-3.4
+    container_name: postgis-ambulances
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+      POSTGRES_DB: ambulances_casablanca
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_ambulances:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin-ambulances
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@example.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD in the root .env file}
+    ports:
+      - "5051:80"
+    depends_on:
+      - postgis
+    restart: unless-stopped
+
+  kafka:
+    image: apache/kafka:3.9.0
+    container_name: kafka-ambulances
+    restart: unless-stopped
+    ports:
+      - "9094:9094"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:9093"
+      KAFKA_LISTENERS: "INTERNAL://:9092,CONTROLLER://:9093,EXTERNAL://:9094"
+      KAFKA_ADVERTISED_LISTENERS: "INTERNAL://kafka:9092,EXTERNAL://localhost:9094"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "CONTROLLER:PLAINTEXT,INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+
+  spark:
+    build:
+      context: ./spark
+      dockerfile: Dockerfile
+    image: ambulances-spark:3.5.6-sedona1.9.1
+    container_name: spark-ambulances
+    restart: "no"
+    command: ["sleep", "infinity"]
+    shm_size: 1g
+    volumes:
+      - ./spark:/opt/job
+      - spark_checkpoints:/opt/spark/checkpoints
+    environment:
+      PG_HOST: postgis-ambulances
+      PG_PORT: "5432"
+      PG_DB: ambulances_casablanca
+      PG_USER: ${POSTGRES_USER:-postgres}
+      PG_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    image: ambulances-api:1.0
+    container_name: api-ambulances
+    restart: "no"
+    ports:
+      - "8000:8000"
+    environment:
+      PG_HOST: postgis-ambulances
+      PG_PORT: "5432"
+      PG_DB: ambulances_casablanca
+      PG_USER: ${POSTGRES_USER:-postgres}
+      PG_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the root .env file}
+
+volumes:
+  pgdata_ambulances:
+  spark_checkpoints:

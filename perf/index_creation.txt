@@ -1,0 +1,18 @@
+10k,perf_positions_10k,229 ms
+ taille | table_size | index_size 
+--------+------------+------------
+ 10k    | 912 kB     | 416 kB
+(1 row)
+
+100k,perf_positions_100k,455 ms
+ taille | table_size | index_size 
+--------+------------+------------
+ 100k   | 9096 kB    | 4056 kB
+(1 row)
+
+1m,perf_positions_1m,1958 ms
+ taille | table_size | index_size 
+--------+------------+------------
+ 1m     | 89 MB      | 40 MB
+(1 row)
+
