@@ -15,6 +15,8 @@ __pycache__/
 *.dump
 *.backup
 *.log
+*.pid
+logs/
 spark_checkpoints/
 checkpoints/
 
